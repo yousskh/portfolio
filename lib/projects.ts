@@ -41,7 +41,7 @@ offrant ainsi une flexibilité maximale pour les utilisateurs.",
     tags: ["Web", "Full-stack", "Application", "Gestion"],
     featured: true,
     links: {
-      live: "#",
+      live: "https://demo.numerify.eu/",
     },
     date: "2024",
     status: "in-progress",
@@ -232,6 +232,34 @@ Docker (SBCL) et déployé sur Render.",
     },
     date: "2026",
     status: "completed",
+  },
+
+
+  {
+    id: "sr02-tp",
+    slug: "sr02-tp",
+    title: "Crible d'Ératosthène multithreadé en C",
+    shortDescription:
+      "Implémentation de l'algorithme du crible d'Ératosthène en C avec parallélisation multithread.",
+    fullDescription:
+      "Ce projet universitaire (UV SR02) porte sur l'implémentation et l'optimisation du crible d'Ératosthène\
+       en langage C. Il compare une approche séquentielle de référence avec une version parallélisée exploitant\
+        les threads POSIX (pthreads). Le travail implique une gestion fine de la synchronisation \
+        (mutex, variables de condition) et la réutilisation des threads pour minimiser l'overhead. \
+        Le projet intègre également des optimisations algorithmiques (réduction de l'espace mémoire, saut des nombres pairs) \
+        et s'accompagne d'une analyse approfondie des performances (accélération, efficacité, vérification de la loi d'Amdahl) \
+        modélisée sous forme de graphiques.",
+    type: "academic",
+    technologies: ["C", "Pthreads (POSIX)", "GCC / MinGW-w64"],
+    tags: ["Multithreading", "Calcul parallèle", "Algorithmique", "Optimisation", "Systèmes d'Exploitation"],
+    featured: false,
+    links: {
+      report: "TP_SR02.pdf",
+      github: "https://github.com/yousskh/eratosthene_multithread",
+    },
+    date: "2026",
+    status: "completed",
+    "coauthors": "Ahmad ABDUL FATTAH"
   },
 
 
