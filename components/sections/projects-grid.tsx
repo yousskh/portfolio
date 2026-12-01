@@ -27,7 +27,7 @@ export default function ProjectsGrid() {
             <div>
               <h2 className="text-2xl font-bold md:text-3xl">Mes projets</h2>
               <p className="text-sm text-muted-foreground">
-                Travaux de cours, de recherche et de stage
+                Travaux de recherche, de stage et personnels
               </p>
             </div>
           </div>

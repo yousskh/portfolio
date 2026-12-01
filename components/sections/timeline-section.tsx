@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { getTimelineEvents, type TimelineEvent } from "@/lib/timeline";
-import { GraduationCap, Briefcase, Rocket, Award } from "lucide-react";
+import { GraduationCap, Briefcase, Rocket, Award, type LucideIcon } from "lucide-react";
 
 const iconMap = {
   education: GraduationCap,
@@ -13,7 +13,6 @@ const iconMap = {
 
 function TimelineItem({ event, index }: { event: TimelineEvent; index: number }) {
   const Icon = iconMap[event.type];
-  const isEven = index % 2 === 0;
 
   return (
     <motion.div
@@ -21,10 +20,10 @@ function TimelineItem({ event, index }: { event: TimelineEvent; index: number })
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay: index * 0.1 }}
       viewport={{ once: true, margin: "-100px" }}
-      className="relative flex gap-6 pb-12 last:pb-0"
+      className="group relative flex gap-6 pb-12 last:pb-0"
     >
       {/* Timeline line */}
-      <div className="absolute left-[19px] top-10 h-[calc(100%-40px)] w-0.5 bg-border last:hidden" />
+      <div className="absolute left-[19px] top-10 h-[calc(100%-40px)] w-0.5 bg-border group-last:hidden" />
       
       {/* Icon */}
       <div className="relative z-10 flex size-10 shrink-0 items-center justify-center rounded-full border-2 border-primary bg-background text-primary">
@@ -48,12 +47,44 @@ function TimelineItem({ event, index }: { event: TimelineEvent; index: number })
   );
 }
 
+function TimelineColumn({
+  title,
+  icon: Icon,
+  events,
+}: {
+  title: string;
+  icon: LucideIcon;
+  events: TimelineEvent[];
+}) {
+  return (
+    <div>
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5 }}
+        viewport={{ once: true }}
+        className="mb-10 flex items-center gap-3"
+      >
+        <div className="flex size-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
+          <Icon className="size-5" />
+        </div>
+        <h3 className="text-2xl font-bold">{title}</h3>
+      </motion.div>
+      {events.map((event, index) => (
+        <TimelineItem key={event.id} event={event} index={index} />
+      ))}
+    </div>
+  );
+}
+
 export default function TimelineSection() {
   const events = getTimelineEvents();
+  const education = events.filter((e) => e.type === "education");
+  const experience = events.filter((e) => e.type !== "education");
 
   return (
     <section id="timeline" className="bg-muted/30 py-24 lg:py-32">
-      <div className="mx-auto max-w-4xl px-6">
+      <div className="mx-auto max-w-6xl px-6">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -68,10 +99,9 @@ export default function TimelineSection() {
           </p>
         </motion.div>
 
-        <div className="mt-16">
-          {events.map((event, index) => (
-            <TimelineItem key={event.id} event={event} index={index} />
-          ))}
+        <div className="mt-16 grid gap-16 lg:grid-cols-2 lg:gap-12">
+          <TimelineColumn title="Formation" icon={GraduationCap} events={education} />
+          <TimelineColumn title="Expériences" icon={Briefcase} events={experience} />
         </div>
       </div>
     </section>

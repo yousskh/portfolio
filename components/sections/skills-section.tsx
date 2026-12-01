@@ -7,11 +7,9 @@ import { TextEffect } from "@/components/motion-primitives/text-effect";
 
 const skillCategories = [
   {
-    name: "IA & développement augmenté",
+    name: "Intelligence artificielle",
     icon: Sparkles,
     featured: true,
-    description:
-      "L'IA comme outil de travail quotidien : savoir la piloter, l'outiller et l'intégrer dans une chaîne de production fiable.",
     skills: [
       "Claude Code",
       "Agents & sous-agents",
@@ -26,19 +24,16 @@ const skillCategories = [
   {
     name: "Infrastructure & DevOps",
     icon: Server,
-    description: "Mettre en production, automatiser et maintenir des services.",
     skills: ["CI/CD", "Webhooks de déploiement", "Docker", "Linux", "Nginx", "Proxmox", "VMware", "Cloudflare", "Shell"],
   },
   {
     name: "Développement",
     icon: Code2,
-    description: "Les langages et frameworks que j'utilise au quotidien.",
     skills: ["Python", "C / C++", "TypeScript", "JavaScript", "PHP", "SQL", "React", "Next.js", "Laravel", "Node.js", "Git"],
   },
   {
     name: "Fondamentaux",
     icon: BookOpen,
-    description: "Les bases théoriques qui permettent de comprendre, juger et corriger ce que l'on produit.",
     skills: [
       "Algorithmique",
       "Bases de données relationnelles",
@@ -55,7 +50,6 @@ const skillCategories = [
   {
     name: "Électronique & fabrication",
     icon: Cpu,
-    description: "La conception physique, un savoir-faire que l'IA ne remplace pas encore.",
     skills: ["Conception électronique", "KiCad", "Fusion", "Arduino", "ESP32 / ATtiny", "IoT", "Circuits souples", "Impression 3D / découpe"],
   },
 ];
@@ -105,9 +99,6 @@ export default function SkillsSection() {
           >
             Compétences
           </TextEffect>
-          <p className="mx-auto mt-4 max-w-2xl text-pretty text-muted-foreground">
-            Une pratique tournée vers les outils de demain, adossée à des fondamentaux solides.
-          </p>
         </div>
         <AnimatedGroup
           triggerOnView
@@ -138,7 +129,6 @@ export default function SkillsSection() {
                     <category.icon className={`size-6 ${category.featured ? "text-primary" : ""}`} aria-hidden />
                   </CardDecorator>
                   <h3 className="mt-6 font-medium text-xl text-center">{category.name}</h3>
-                  <p className="mx-auto max-w-md text-center text-sm text-muted-foreground">{category.description}</p>
                 </CardHeader>
                 <CardContent>
                   <div className="flex flex-wrap gap-2 justify-center">
