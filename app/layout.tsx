@@ -19,7 +19,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Youssef KHEMIRA | Portfolio - Étudiant en Informatique",
+  title: "Youssef KHEMIRA | Portfolio",
   description:
     "Portfolio de Youssef KHEMIRA, étudiant en informatique. Découvrez mes projets personnels, académiques et mon parcours.",
   keywords: [
