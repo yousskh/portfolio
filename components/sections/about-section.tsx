@@ -50,20 +50,19 @@ export default function AboutSection() {
             className="space-y-6"
           >
             <p className="text-lg text-muted-foreground leading-relaxed">
-              Bonjour ! Je suis <span className="font-semibold text-foreground">Youssef KHEMIRA</span>, 
-              étudiant ingénieur en informatique à l'Université de Technologie de Compoiègne.
+              Étudiant ingénieur en informatique à l&apos;Université de Technologie de Compiègne,
+              mon parcours m&apos;a permis d&apos;acquérir de solides bases en algorithmique, en bases de données
+              et en conception de systèmes. Ces bases sont complétées par des enseignements en sciences humaines,
+              en économie et en ingénierie soutenable, autant de thématiques essentielles pour les ingénieurs de demain.
             </p>
             <p className="text-lg text-muted-foreground leading-relaxed">
-              Mon parcours académique m&apos;a permis d&apos;acquérir de solides bases en conception, 
-              algorithmique et conception de systèmes. Ces bases sont complétées par des enseignements en sciences humaines, économie, ingénierie soutenable ainsi que de nombreuses autres thématiques d'actualité, toutes aussi importantes pour les ingénieurs de demain.
+              À cette rigueur théorique, j&apos;associe une approche résolument pratique : j&apos;intègre l&apos;IA
+              au cœur de ma façon de travailler, de l&apos;outillage des agents jusqu&apos;au déploiement continu,
+              et je mène des projets qui me permettent d&apos;explorer de nouvelles technologies.
             </p>
             <p className="text-lg text-muted-foreground leading-relaxed">
-              Alors que mes enseignements m'ont appris la rigueur théorique et les fondations des sciences informatiques, je développe en parallèle des projets personnels 
-              qui me permettent d&apos;explorer de nouvelles technologies et de mettre en pratique mes connaissances.
- 
-            </p>
-              <p className="text-lg text-muted-foreground leading-relaxed">
-              Je suis particulièrement intéressé par l'administration et la gestion de systèmes, les réseaux informatiques, ainsi que tout l'aspect architectural et la sécurité.
+              Je m&apos;intéresse particulièrement à l&apos;administration systèmes, aux réseaux, ainsi qu&apos;à
+              l&apos;architecture et à la sécurité des infrastructures.
             </p>
           </motion.div>
 

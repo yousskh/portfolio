@@ -1,40 +1,62 @@
 "use client";
 
 import { Card, CardHeader, CardContent } from "@/components/ui/card";
-import { Code2, Globe, Terminal, Cpu, Database, Lightbulb } from "lucide-react";
+import { Code2, Server, Cpu, BookOpen, Sparkles } from "lucide-react";
 import { AnimatedGroup } from "@/components/motion-primitives/animated-group";
 import { TextEffect } from "@/components/motion-primitives/text-effect";
 
 const skillCategories = [
   {
-    name: "Langages maîtrisés",
+    name: "IA & développement augmenté",
+    icon: Sparkles,
+    featured: true,
+    description:
+      "L'IA comme outil de travail quotidien : savoir la piloter, l'outiller et l'intégrer dans une chaîne de production fiable.",
+    skills: [
+      "Claude Code",
+      "Agents & sous-agents",
+      "Prompt & context engineering",
+      "Skills",
+      "Hooks",
+      "Serveurs MCP",
+      "Revue de code assistée",
+      "Automatisation de workflows",
+    ],
+  },
+  {
+    name: "Infrastructure & DevOps",
+    icon: Server,
+    description: "Mettre en production, automatiser et maintenir des services.",
+    skills: ["CI/CD", "Webhooks de déploiement", "Docker", "Linux", "Nginx", "Proxmox", "VMware", "Cloudflare", "Shell"],
+  },
+  {
+    name: "Développement",
     icon: Code2,
-    skills: ["Python", "C", "SQL",  "C++", "VB/VBA"],
+    description: "Les langages et frameworks que j'utilise au quotidien.",
+    skills: ["Python", "C / C++", "TypeScript", "JavaScript", "PHP", "SQL", "React", "Next.js", "Laravel", "Node.js", "Git"],
   },
   {
-    name: "Web & Frameworks",
-    icon: Globe,
-    skills: ["HTML", "CSS", "JavaScript", "PHP", "Node.js", "React", "Laravel"],
+    name: "Fondamentaux",
+    icon: BookOpen,
+    description: "Les bases théoriques qui permettent de comprendre, juger et corriger ce que l'on produit.",
+    skills: [
+      "Algorithmique",
+      "Bases de données relationnelles",
+      "PostgreSQL",
+      "MySQL",
+      "SQLite",
+      "Systèmes d'exploitation",
+      "Programmation concurrente",
+      "Réseaux",
+      "Sécurité (CWE / CVE)",
+      "Systèmes experts",
+    ],
   },
   {
-    name: "Ingénierie",
+    name: "Électronique & fabrication",
     icon: Cpu,
-    skills: ["Fusion", "KiCad", "Arduino", "ESP32/ATTiny", "Impression 3D / découpe", "Électronique"],
-  },
-  {
-    name: "Outils & DevOps",
-    icon: Terminal,
-    skills: ["VS Code", "Git", "Docker", "Linux", "Suite Jetbrains", "Shell", "VMWare"],
-  },
-  {
-    name: "Bases de données",
-    icon: Database,
-    skills: ["MySQL", "SQLite", "PostgreSQL", "Access"],
-  },
-  {
-    name: "Domaines",
-    icon: Lightbulb,
-    skills: ["Systèmes", "Réseaux", "Administration", "Sécurité", "Déploiement", "Logiciel", "Data"],
+    description: "La conception physique, un savoir-faire que l'IA ne remplace pas encore.",
+    skills: ["Conception électronique", "KiCad", "Fusion", "Arduino", "ESP32 / ATtiny", "IoT", "Circuits souples", "Impression 3D / découpe"],
   },
 ];
 
@@ -83,6 +105,9 @@ export default function SkillsSection() {
           >
             Compétences
           </TextEffect>
+          <p className="mx-auto mt-4 max-w-2xl text-pretty text-muted-foreground">
+            Une pratique tournée vers les outils de demain, adossée à des fondamentaux solides.
+          </p>
         </div>
         <AnimatedGroup
           triggerOnView
@@ -100,12 +125,20 @@ export default function SkillsSection() {
         >
           <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6">
             {skillCategories.map((category) => (
-              <Card key={category.name} className="group bg-black/30 backdrop-blur-sm border-white/10 hover:border-white/20 transition-colors">
+              <Card
+                key={category.name}
+                className={`group bg-black/30 backdrop-blur-sm transition-colors ${
+                  category.featured
+                    ? "md:col-span-2 border-primary/40 hover:border-primary/60"
+                    : "border-white/10 hover:border-white/20"
+                }`}
+              >
                 <CardHeader className="pb-3">
                   <CardDecorator>
-                    <category.icon className="size-6" aria-hidden />
+                    <category.icon className={`size-6 ${category.featured ? "text-primary" : ""}`} aria-hidden />
                   </CardDecorator>
                   <h3 className="mt-6 font-medium text-xl text-center">{category.name}</h3>
+                  <p className="mx-auto max-w-md text-center text-sm text-muted-foreground">{category.description}</p>
                 </CardHeader>
                 <CardContent>
                   <div className="flex flex-wrap gap-2 justify-center">

@@ -18,6 +18,22 @@ export interface PortfolioCardTemplateRef {
 
 const CANVAS_SIZE = 1376;
 
+// Logo UTC monochrome, en haut à gauche de la face avant
+// (face avant = zone 688x1039 px en haut à gauche de la texture)
+const LOGO_URL = "/utc-logo.svg";
+const LOGO_RATIO = 467.25 / 164.625;
+const LOGO_WIDTH = 190;
+// La face avant est étirée horizontalement d'environ 8 % sur le modèle 3D
+const FRONT_X_STRETCH = 1039 / 961;
+
+const loadImage = (src: string) =>
+  new Promise<HTMLImageElement>((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = reject;
+    img.src = src;
+  });
+
 const PortfolioCardTemplate = forwardRef<PortfolioCardTemplateRef, PortfolioCardTemplateProps>(
   ({ userName, title, variant, onTextureReady }, ref) => {
     const [baseImage, setBaseImage] = useState<HTMLImageElement | null>(null);
@@ -35,6 +51,15 @@ const PortfolioCardTemplate = forwardRef<PortfolioCardTemplateRef, PortfolioCard
       // Fond uni
       ctx.fillStyle = variant === "dark" ? "#000000" : "#ffffff";
       ctx.fillRect(0, 0, CANVAS_SIZE, CANVAS_SIZE);
+
+      try {
+        const logo = await loadImage(LOGO_URL);
+        if (variant === "light") ctx.filter = "invert(1)";
+        ctx.drawImage(logo, 80, 80, LOGO_WIDTH / FRONT_X_STRETCH, LOGO_WIDTH / LOGO_RATIO);
+        ctx.filter = "none";
+      } catch {
+        // Badge rendu sans logo si l'image ne charge pas
+      }
 
       // Nom en bas à gauche
       const displayName = userName || "YOUSSEF KHEMIRA";

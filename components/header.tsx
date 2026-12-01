@@ -27,22 +27,9 @@ export const HeroHeader = () => {
         className="bg-background/80 fixed z-20 w-full border-b backdrop-blur-xl"
       >
         <div className="mx-auto max-w-6xl px-6 transition-all duration-300">
-          <div className="relative flex flex-wrap items-center justify-between gap-6 py-3 lg:gap-0 lg:py-4">
-            <div className="flex w-full items-center justify-between gap-12 lg:w-auto">
-              <Link
-                href="/"
-                aria-label="home"
-                className="flex items-center space-x-2"
-              >
-                <span className="flex size-9 items-center justify-center rounded-lg bg-primary font-bold text-primary-foreground">
-                  YK
-                </span>
-                <span className="font-mono text-sm font-medium">
-                  Youssef KHEMIRA
-                </span>
-              </Link>
-
-              <div className="flex items-center gap-2 lg:hidden">
+          <div className="relative flex flex-wrap items-center justify-end gap-6 py-3 lg:justify-center lg:gap-0 lg:py-4">
+            <div className="flex min-h-9 w-full items-center justify-end lg:hidden">
+              <div className="flex items-center gap-2">
                 {/* <ThemeToggle /> */}
                 <button
                   onClick={() => setMenuState(!menuState)}
@@ -55,9 +42,9 @@ export const HeroHeader = () => {
               </div>
             </div>
 
-            <div className="bg-background in-data-[state=active]:block lg:in-data-[state=active]:flex mb-6 hidden w-full flex-wrap items-center justify-end space-y-8 rounded-3xl border p-6 shadow-2xl shadow-zinc-300/20 md:flex-nowrap lg:m-0 lg:flex lg:w-fit lg:gap-6 lg:space-y-0 lg:border-transparent lg:bg-transparent lg:p-0 lg:shadow-none dark:shadow-none dark:lg:bg-transparent">
-              <div className="lg:pr-4">
-                <ul className="flex flex-col gap-6 text-base lg:flex-row lg:items-center lg:gap-8 lg:text-sm">
+            <div className="bg-background in-data-[state=active]:block lg:in-data-[state=active]:flex mb-6 hidden w-full flex-wrap items-center justify-center space-y-8 rounded-3xl border p-6 shadow-2xl shadow-zinc-300/20 md:flex-nowrap lg:m-0 lg:flex lg:w-fit lg:gap-6 lg:space-y-0 lg:border-transparent lg:bg-transparent lg:p-0 lg:shadow-none dark:shadow-none dark:lg:bg-transparent">
+              <div>
+                <ul className="flex flex-col gap-6 text-base lg:h-9 lg:flex-row lg:items-center lg:gap-8 lg:text-sm">
                   {navLinks.map((link) => (
                     <li key={link.href}>
                       <Link
@@ -70,10 +57,6 @@ export const HeroHeader = () => {
                     </li>
                   ))}
                 </ul>
-              </div>
-
-              <div className="hidden lg:block">
-                {/* <ThemeToggle /> */}
               </div>
 
               <div className="flex w-full flex-col space-y-3 sm:flex-row sm:gap-3 sm:space-y-0 md:w-fit lg:hidden">

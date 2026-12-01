@@ -27,8 +27,6 @@ const socialLinks = [
 ];
 
 export default function FooterSection() {
-  const currentYear = new Date().getFullYear();
-
   return (
     <footer className="border-t py-12 md:py-16">
       <div className="mx-auto max-w-6xl px-6">
@@ -39,9 +37,6 @@ export default function FooterSection() {
             aria-label="go home"
             className="flex items-center gap-2"
           >
-            <span className="flex size-9 items-center justify-center rounded-lg bg-primary font-bold text-primary-foreground">
-              YK
-            </span>
             <span className="font-mono text-sm font-medium">
               Youssef KHEMIRA
             </span>
@@ -74,13 +69,6 @@ export default function FooterSection() {
                 <link.icon className="size-5" />
               </a>
             ))}
-          </div>
-
-          {/* Copyright */}
-          <div className="text-center">
-            <p className="text-sm text-muted-foreground">
-              &copy; {currentYear} Youssef KHEMIRA. Tous droits réservés.
-            </p>
           </div>
         </div>
       </div>

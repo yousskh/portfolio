@@ -30,16 +30,11 @@ export default function HeroSection() {
       <div className="pb-24 pt-12 md:pb-32 lg:pb-20 lg:pt-24 lg:grid lg:grid-cols-2 lg:grid-rows-1 grid-cols-1 grid-rows-2">
         <div className="relative mx-auto flex max-w-xl flex-col px-6 lg:block">
           <div className="mx-auto max-w-2xl text-center lg:ml-0 lg:text-left">
-            <div className="mt-8 lg:mt-16">
-              <span className="inline-block rounded-full bg-primary/10 px-4 py-1.5 font-mono text-sm text-primary">
-                Étudiant ingénieur UTC en Génie Informatique
-              </span>
-            </div>
             <TextEffect
               preset="fade-in-blur"
               speedSegment={0.3}
               as="h1"
-              className="mt-6 max-w-2xl text-balance text-5xl font-bold md:text-6xl xl:text-7xl"
+              className="mt-8 lg:mt-16 max-w-2xl text-balance text-5xl font-bold md:text-6xl xl:text-7xl"
             >
               Youssef
             </TextEffect>
