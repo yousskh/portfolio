@@ -6,7 +6,6 @@ import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { HeroHeader } from "@/components/header";
 import FooterSection from "@/components/footer";
-import CursorGlow from "@/components/cursor-glow";
 
 const geistSans = Geist({
   subsets: ["latin"],
@@ -64,7 +63,6 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <CursorGlow />
           <HeroHeader />
           <main>{children}</main>
           <FooterSection />

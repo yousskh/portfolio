@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import { getAcademicProjects } from "@/lib/projects";
 import ProjectCard from "@/components/ui/project-card";
+import FeaturedProject from "@/components/sections/featured-project";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, GraduationCap } from "lucide-react";
 
@@ -32,14 +33,16 @@ export default function ProjectsGrid() {
             </div>
           </div>
           <Button asChild variant="outline">
-            <Link href="/projects?type=academic">
+            <Link href="/projects">
               Voir tout
               <ArrowRight className="ml-2 size-4" />
             </Link>
           </Button>
         </motion.div>
 
-        <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <FeaturedProject />
+
+        <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {academicProjects.slice(0, 6).map((project, index) => (
             <ProjectCard key={project.id} project={project} index={index} />
           ))}
