@@ -58,7 +58,7 @@ export default function CursorGlow() {
       className="pointer-events-none fixed inset-0 -z-[5] opacity-0 transition-opacity duration-500"
       style={{
         background:
-          "radial-gradient(60px circle at var(--x, 50%) var(--y, 50%), color-mix(in oklch, var(--primary) 35%, transparent), color-mix(in oklch, var(--primary) 12%, transparent) 55%, transparent 100%)",
+          "radial-gradient(90px circle at var(--x, 50%) var(--y, 50%), color-mix(in oklch, var(--primary) 35%, transparent), color-mix(in oklch, var(--primary) 24%, transparent) 20%, color-mix(in oklch, var(--primary) 11%, transparent) 45%, color-mix(in oklch, var(--primary) 3%, transparent) 72%, transparent 100%)",
       }}
     />
   );
